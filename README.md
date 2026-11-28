@@ -129,7 +129,8 @@ Adding a module is two steps: write the file, add its path to `MODULES` in `init
 
 | Call | Returns | Notes |
 |---|---|---|
-| `B0XazUI:Load(options)` | `UI` | Fetches + builds. `options`: `Branch`, `Repo`, `BaseUrl`, `Force`, `Silent` |
+| `B0XazUI:Load(options)` | `UI` | Tears down any previous instance and fetches the latest version. `options`: `Branch`, `Repo`, `BaseUrl`, `Force`, `Silent`, `Latest`, `ReloadInit`, `CacheBust`, `DestroyExisting` |
+| `B0XazUI:Unload()` | `self` | Destroys any active `UI` namespace and stale `B0XazUI` ScreenGuis |
 | `B0XazUI:Get(options)` | `UI` | Returns the cached namespace, loading on demand |
 | `B0XazUI:AddModule(path)` | `self` | Append your own module to the manifest |
 | `UI:CreateWindow(config)` | `Window` | |
@@ -137,7 +138,8 @@ Adding a module is two steps: write the file, add its path to `MODULES` in `init
 | `UI:SetTheme(overrides)` | — | Merges into the palette and repaints live elements |
 | `UI:SetNotificationCorner(corner)` | — | `BottomRight`·`BottomLeft`·`TopRight`·`TopLeft` |
 | `UI:ListElements()` | `{string}` | Introspection |
-| `UI:Destroy()` | — | Tears down every window and the ScreenGui |
+| `UI:OnDestroy(fn)` | `self` | Registers a cleanup callback invoked when `UI:Destroy()` runs |
+| `UI:Destroy()` | — | Tears down every window, listeners, callbacks and the ScreenGui |
 
 ### Window
 

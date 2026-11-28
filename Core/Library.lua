@@ -54,6 +54,9 @@ return function(UI)
 
 	--- Drops bindings for an instance and everything below it.
 	function UI:UnbindTheme(instance)
+		if typeof(instance) ~= "Instance" then
+			return
+		end
 		for i = #self._ThemeBindings, 1, -1 do
 			local binding = self._ThemeBindings[i]
 			if binding.Instance == instance or (function()
@@ -113,6 +116,9 @@ return function(UI)
 			IgnoreGuiInset = true,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 			DisplayOrder = 100,
+			Attributes = {
+				B0XazUI = true,
+			},
 			Parent = container,
 		})
 
@@ -179,12 +185,41 @@ return function(UI)
 	-- Teardown
 	----------------------------------------------------------------------
 
+	--- Registers a callback invoked when UI:Destroy() runs (e.g. on re-exec).
+	function UI:OnDestroy(callback)
+		if typeof(callback) == "function" then
+			self._DestroyCallbacks = self._DestroyCallbacks or {}
+			table.insert(self._DestroyCallbacks, callback)
+		end
+		return self
+	end
+
 	function UI:Destroy()
+		if self._Destroyed then
+			return
+		end
+		self._Destroyed = true
+
+		if type(self._DestroyCallbacks) == "table" then
+			for i = #self._DestroyCallbacks, 1, -1 do
+				local cb = self._DestroyCallbacks[i]
+				self._DestroyCallbacks[i] = nil
+				if typeof(cb) == "function" then
+					pcall(cb, self)
+				end
+			end
+		end
+
 		for i = #UI.Windows, 1, -1 do
 			UI.Windows[i]:Destroy()
 		end
 
 		UI:ClearNotifications()
+		self.NotificationContainer = nil
+
+		if UI.Util and UI.Util.Popup and typeof(UI.Util.Popup.CloseAll) == "function" then
+			pcall(UI.Util.Popup.CloseAll)
+		end
 
 		for i = #UI.Connections, 1, -1 do
 			pcall(function()
@@ -202,7 +237,13 @@ return function(UI)
 		end
 
 		if Env.Global then
-			Env.Global().B0XazUI_UI = nil
+			local g = Env.Global()
+			if type(g) == "table" and g.B0XazUI_UI == self then
+				g.B0XazUI_UI = nil
+			end
+		end
+		if type(_G) == "table" and _G.B0XazUI_UI == self then
+			_G.B0XazUI_UI = nil
 		end
 	end
 

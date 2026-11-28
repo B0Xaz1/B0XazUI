@@ -129,6 +129,12 @@ return function(UI)
 				pcall(function()
 					item:Destroy()
 				end)
+			elseif typeof(item) == "thread" then
+				if type(task) == "table" and typeof(task.cancel) == "function" then
+					pcall(task.cancel, item)
+				end
+			elseif type(item) == "function" then
+				pcall(item)
 			elseif type(item) == "table" and type(item.Disconnect) == "function" then
 				pcall(function()
 					item:Disconnect()

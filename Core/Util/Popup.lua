@@ -149,7 +149,7 @@ return function(UI)
 
 			Tween.Cancel(self.Frame)
 			Tween.Play(self.Frame, Tween.Info(0.14), { BackgroundTransparency = 1 }, function()
-				if not self.Open then
+				if not self.Open and self.Frame then
 					self.Frame.Visible = false
 				end
 			end)
@@ -210,7 +210,7 @@ return function(UI)
 			return
 		end
 
-		uis.InputBegan:Connect(function(input)
+		local connection = uis.InputBegan:Connect(function(input)
 			if not Env.IsPrimaryInput(input) then
 				return
 			end
@@ -230,6 +230,12 @@ return function(UI)
 				end
 			end
 		end)
+
+		if type(UI.Connections) == "table" then
+			table.insert(UI.Connections, connection)
+		end
+
+		return connection
 	end
 
 	UI.Util.Popup = Popup

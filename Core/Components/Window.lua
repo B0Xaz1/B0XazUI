@@ -396,7 +396,7 @@ return function(UI)
 
 		if state then
 			Tween.Fast(self.Root, { Size = UDim2.new(0, self.Size.X, 0, Theme.TopbarHeight) }, function()
-				if self.Minimized then
+				if self.Minimized and self.Root then
 					self.TabBar.Visible = false
 					self.Content.Visible = false
 				end

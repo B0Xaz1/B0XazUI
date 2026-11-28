@@ -1,10 +1,6 @@
-local B0XazUI = _G.B0XazUI
-
-if not B0XazUI then
-	B0XazUI = loadstring(game:HttpGet(
-		"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/main/init.lua"
-	))()
-end
+local B0XazUI = loadstring(game:HttpGet(
+	"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/main/init.lua?_=" .. tostring(os.time())
+))()
 
 local UI = B0XazUI:Load()
 

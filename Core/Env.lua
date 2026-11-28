@@ -106,7 +106,9 @@ return function(UI)
 	----------------------------------------------------------------------
 
 	--- Fetch a URL as a string. Returns nil on failure (never throws).
-	function Env.HttpGet(url)
+	function Env.HttpGet(url, requestOptions)
+		requestOptions = requestOptions or {}
+
 		if typeof(game) == "Instance" then
 			local ok, res = pcall(function()
 				return game:HttpGet(url)
@@ -129,16 +131,34 @@ return function(UI)
 			function()
 				return Env.Get({ "fluxus", "request" })
 			end,
+			function()
+				return (typeof(getgenv) == "function" and getgenv().request) or nil
+			end,
 		}
 
 		for i = 1, #impls do
 			local ok, fn = pcall(impls[i])
 			if ok and typeof(fn) == "function" then
+				local req = { Url = url, Method = "GET" }
+				if requestOptions.NoCache then
+					req.Headers = {
+						["Cache-Control"] = "no-cache",
+						["Pragma"] = "no-cache",
+					}
+				end
 				local ok2, res = pcall(function()
-					return fn({ Url = url, Method = "GET" })
+					return fn(req)
 				end)
-				if ok2 and type(res) == "table" and type(res.Body) == "string" and #res.Body > 0 then
-					return res.Body
+				if ok2 and type(res) == "table" then
+					local status = res.StatusCode
+					if status ~= nil then
+						if status >= 200 and status < 300 and type(res.Body) == "string" and #res.Body > 0 then
+							return res.Body
+						end
+						return nil
+					elseif type(res.Body) == "string" and #res.Body > 0 then
+						return res.Body
+					end
 				end
 			end
 		end

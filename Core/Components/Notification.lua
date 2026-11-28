@@ -110,7 +110,7 @@ return function(UI)
 	----------------------------------------------------------------------
 
 	function Notification.GetContainer(UI_)
-		if UI_.NotificationContainer then
+		if UI_.NotificationContainer and UI_.NotificationContainer.Parent then
 			return UI_.NotificationContainer
 		end
 
@@ -388,7 +388,7 @@ return function(UI)
 	----------------------------------------------------------------------
 
 	function Notification:Dismiss()
-		if self.Closing then
+		if self.Closing or not self.Frame then
 			return
 		end
 		self.Closing = true
