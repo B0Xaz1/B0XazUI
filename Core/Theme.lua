@@ -91,7 +91,6 @@ return function(UI)
 		------------------------------------------------------------------
 		Stroke = Color3.fromRGB(62, 60, 86), -- window / section / box outlines
 		StrokeSoft = Color3.fromRGB(45, 44, 63), -- inputs, chips, checkboxes
-		Divider = Color3.fromRGB(38, 37, 55),
 
 		------------------------------------------------------------------
 		-- Text
@@ -131,8 +130,8 @@ return function(UI)
 		------------------------------------------------------------------
 		-- Metrics
 		------------------------------------------------------------------
-		CornerRadius = 0,
-		ElementCornerRadius = 0,
+		CornerRadius = 4, -- window, section boxes, popups
+		ElementCornerRadius = 3, -- boxes, tracks, checkboxes, chips, swatches, tabs
 
 		WindowPadding = 0,
 		TopbarHeight = 24, -- the title strip
@@ -144,7 +143,7 @@ return function(UI)
 
 		SectionSpacing = 10, -- between sections in a column
 		SectionTitleHeight = 14, -- title slot; half of it sits above the box
-		SectionInset = 10, -- box border -> elements
+		SectionInset = 12, -- box border -> elements
 		SectionPatchPad = 4, -- horizontal background patch around the title
 
 		ElementHeight = 18, -- rows (toggle, keybind, colour row)
@@ -171,8 +170,6 @@ return function(UI)
 		NotificationWidth = 260,
 		NotificationPadding = 10,
 
-		AccentStripHeight = 2, -- the blurple line along the window's bottom edge
-		AccentGlowHeight = 8, -- faint glow that fades up from the strip
 	}
 
 	UI.Theme = Theme

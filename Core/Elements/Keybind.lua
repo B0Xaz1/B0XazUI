@@ -110,6 +110,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		Create.Padding(Theme.ChipPaddingX, Theme.ChipPaddingX, 0, 0, Chip)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Chip)
+		end
 		local chipStroke = Create.Stroke(Theme.StrokeSoft, 1, Chip)
 		UI:BindTheme(Chip, "BackgroundColor3", "Chip")
 

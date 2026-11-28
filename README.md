@@ -82,7 +82,7 @@ B0XazUI/
 │   ├── Components/
 │   │   ├── Window.lua           title strip + tab bar + content shell + accent strip
 │   │   ├── Tab.lua              boxed tab button + scrolling page with N columns
-│   │   ├── Section.lua          fieldset box whose title sits on its top border
+│   │   ├── Section.lua          fieldset box whose title sits in a small outlined box on its top border
 │   │   └── Notification.lua     stacked toasts
 │   │
 │   └── Elements/
@@ -95,10 +95,8 @@ B0XazUI/
 │       ├── Keybind.lua          key chip: capture + hotkey firing
 │       └── ColorPicker.lua      swatch block; popup with HSV field, hue strip, hex
 │
-├── examples/Demo.lua            every element, wired up
-├── examples/Abyss.lua           the original reference window, element for element
-├── preview/                     ← browser render of the live instance tree
-└── tests/                       mocked-Roblox harness (see below)
+├── examples/Demo.lua            load the library and open a blank window
+└── examples/Abyss.lua           the original reference window, element for element
 ```
 
 ### Module contract
@@ -238,46 +236,9 @@ Roblox renders its UI text without glyphs for most symbol blocks — dingbats
 (`\u{2713}` `\u{2715}`), geometric shapes (`\u{25BE}` `\u{25B8}`) and box drawing all
 come back as an empty box. Sticking to ASCII + emoji keeps every glyph honest.
 
-`tests/spec.lua` walks the live instance tree and fails the build if any rendered
-string contains a non-ASCII character that did not come out of `Theme.Icons`, so a
-new text glyph cannot sneak back in.
-
----
-
-## Tests
-
-Roblox cannot be run in CI, so the repo ships a mocked client instead — a fake
-`Instance`/`Enum`/service layer with **validated property assignment**, which means a
-typo like `BackgroundColour3` fails the build rather than silently doing nothing.
-
-```bash
-cd tests && npm install     # installs wasmoon (Lua 5.4 in WASM)
-cd .. && node tests/run.js
-```
-
-Three phases run, each in a fresh Lua VM:
-
-1. **`examples/Demo.lua`** — proves the documented API works end to end.
-2. **`examples/Abyss.lua`** — the reference-window recreation builds cleanly.
-3. **`tests/spec.lua`** — 71 assertions over loading, the window shell, columns,
-   every element's input handling, chips and swatches, notification layout, icons,
-   theming, tree integrity and teardown.
-
-```
-71 passed, 0 failed
-```
-
-### Seeing it without Roblox
-
-The same mocked client can dump the built instance tree to JSON and render it in a
-browser with the exact layout maths the engine uses:
-
-```bash
-node tests/preview.js    # writes preview/data.json + data.js from examples/Abyss.lua
-# then either serve the folder...
-python3 -m http.server -d preview
-# ...or just open preview/index.html directly — data.js makes file:// work too
-```
+Every non-ASCII glyph the library draws comes from `Theme.Icons`. `UI:Validate()` checks
+that table at load and warns about any missing entry, so a broken icon is caught the
+first time the library runs.
 
 ---
 

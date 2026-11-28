@@ -170,6 +170,7 @@ return function(UI)
 		self.SwatchButton = Create.Button({
 			Name = "Swatch",
 			BackgroundColor3 = Theme.Accent,
+			BackgroundTransparency = 0, -- Create.Button defaults to 1 (invisible fill)
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, Theme.SwatchWidth, 0, Theme.SwatchHeight),
 			AnchorPoint = Vector2.new(1, 0.5),
@@ -179,6 +180,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		Create.Stroke(Theme.StrokeSoft, 1, self.SwatchButton)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, self.SwatchButton)
+		end
 
 		self.Frame = Frame
 		self.TextLabel = TextLabel
@@ -200,6 +204,7 @@ return function(UI)
 		self.SwatchButton = Create.Button({
 			Name = "Swatch",
 			BackgroundColor3 = Theme.Accent,
+			BackgroundTransparency = 0, -- Create.Button defaults to 1 (invisible fill)
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, Theme.SwatchWidth, 0, Theme.SwatchHeight),
 			AnchorPoint = Vector2.new(1, 0.5),
@@ -209,6 +214,9 @@ return function(UI)
 			Parent = container,
 		})
 		Create.Stroke(Theme.StrokeSoft, 1, self.SwatchButton)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, self.SwatchButton)
+		end
 
 		self.Frame = self.SwatchButton -- Destroy() target
 		initialise(self, config.Default, config.Callback)

@@ -92,6 +92,9 @@ return function(UI)
 		})
 		Create.Padding(7, 7, 0, 0, Input)
 		local stroke = Create.Stroke(Theme.StrokeSoft, 1, Input)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Input)
+		end
 		UI:BindTheme(Input, "BackgroundColor3", "Input")
 
 		self.Frame = Frame

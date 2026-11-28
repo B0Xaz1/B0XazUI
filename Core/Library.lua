@@ -25,6 +25,12 @@ return function(UI)
 		if typeof(instance) ~= "Instance" then
 			return
 		end
+		if Theme[key] == nil then
+			-- Assigning nil to a property errors in Roblox, so refuse the bind.
+			warn(string.format("[B0XazUI] BindTheme: Theme.%s is not set (%s.%s)",
+				tostring(key), instance.Name, tostring(property)))
+			return
+		end
 		table.insert(self._ThemeBindings, {
 			Instance = instance,
 			Property = property,
@@ -201,6 +207,69 @@ return function(UI)
 	end
 
 	----------------------------------------------------------------------
+	-- Self-check
+	----------------------------------------------------------------------
+
+	local REQUIRED_COMPONENTS = { "Window", "Tab", "Section", "Notification" }
+	local REQUIRED_UTIL = { "Bin", "Color", "Create", "Layout", "Popup", "Signal", "Tween" }
+	local REQUIRED_THEME = {
+		"Accent", "Background", "Element", "Font", "Popup", "Stroke", "Text", "TextDim", "TextSize",
+	}
+	local REQUIRED_ICONS = {
+		"Info", "Success", "Warning", "Error",
+		"Minimize", "Maximize", "Restore", "Close",
+		"Expand", "Collapse", "Up", "Down", "Check",
+	}
+
+	--- Checks the assembled namespace for missing or malformed pieces.
+	-- Returns a list of human-readable problems; an empty list means healthy.
+	-- Runs automatically at the end of Initialize(), and can be called by hand.
+	function UI:Validate()
+		local issues = {}
+
+		for _, name in ipairs(REQUIRED_COMPONENTS) do
+			if type(UI.Components[name]) ~= "table" then
+				table.insert(issues, "missing component: " .. name)
+			end
+		end
+
+		for _, name in ipairs(REQUIRED_UTIL) do
+			if type(UI.Util[name]) ~= "table" then
+				table.insert(issues, "missing util: " .. name)
+			end
+		end
+
+		local Section = UI.Components.Section
+		for _, name in ipairs(self:ListElements()) do
+			local element = UI.Elements[name]
+			if type(element) ~= "table" or type(element.New) ~= "function" then
+				table.insert(issues, string.format("element %s has no New()", name))
+			end
+			if not Section or type(Section["Add" .. name]) ~= "function" then
+				table.insert(issues, string.format("Section:Add%s() is not registered", name))
+			end
+		end
+
+		for _, key in ipairs(REQUIRED_THEME) do
+			if Theme[key] == nil then
+				table.insert(issues, "Theme." .. key .. " is not set")
+			end
+		end
+
+		if type(Theme.Icons) ~= "table" then
+			table.insert(issues, "Theme.Icons is not a table")
+		else
+			for _, key in ipairs(REQUIRED_ICONS) do
+				if type(Theme.Icons[key]) ~= "string" or Theme.Icons[key] == "" then
+					table.insert(issues, "Theme.Icons." .. key .. " is empty")
+				end
+			end
+		end
+
+		return issues
+	end
+
+	----------------------------------------------------------------------
 	-- Initialize (called by init.lua after every module is loaded)
 	----------------------------------------------------------------------
 
@@ -233,5 +302,10 @@ return function(UI)
 		end
 
 		self.NotificationCorner = "BottomRight"
+
+		-- Self-check: report anything the assembly got wrong, once, at load.
+		for _, issue in ipairs(self:Validate()) do
+			warn("[B0XazUI] " .. issue)
+		end
 	end
 end

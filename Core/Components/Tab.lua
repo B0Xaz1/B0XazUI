@@ -68,6 +68,9 @@ return function(UI)
 
 		-- The active tab earns its outline; nobody else draws one.
 		local Outline = Create.Stroke(Theme.StrokeSoft, 1, Button, 1)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Button)
+		end
 
 		------------------------------------------------------------------
 		-- Page (lives in the window content area)
@@ -79,16 +82,15 @@ return function(UI)
 			Size = UDim2.new(1, 0, 1, 0),
 			Position = UDim2.new(0, 0, 0, 0),
 			CanvasSize = UDim2.new(0, 0, 0, 0),
-			ScrollBarThickness = 2,
+			ScrollBarThickness = 4, -- thick enough to read as "there is more below"
 			ScrollBarImageColor3 = Theme.Scrollbar,
-			ScrollBarImageTransparency = 0.4,
+			ScrollBarImageTransparency = 0.1,
 			ScrollingDirection = Enum.ScrollingDirection.Y,
 			AutomaticCanvasSize = Enum.AutomaticSize.Y,
 			Visible = false,
 			ZIndex = 1,
 			Parent = window.Content,
 		})
-		Create.Padding(Theme.ContentPadding, Theme.ContentPadding, Theme.ContentPadding, Theme.ContentPadding, Page)
 
 		-- A row frame whose only job is to hold the columns side by side.
 		local Row = Create("Frame", {
@@ -96,8 +98,10 @@ return function(UI)
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Size = UDim2.new(1, 0, 0, 0),
-			Position = UDim2.new(0, 0, 0, 0),
+			-- Explicit side insets. Columns size as a share of this row, so
+			-- padding only the page left the right column running past the edge.
+			Size = UDim2.new(1, -Theme.ContentPadding * 2, 0, 0),
+			Position = UDim2.new(0, Theme.ContentPadding, 0, Theme.ContentPadding),
 			ZIndex = 1,
 			Parent = Page,
 		})
