@@ -116,17 +116,6 @@ return function(UI)
 		})
 		UI:BindTheme(Topbar, "BackgroundColor3", "Topbar")
 
-		local topbarLine = Create("Frame", {
-			Name = "Divider",
-			BackgroundColor3 = Theme.Divider,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, 1),
-			Position = UDim2.new(0, 0, 1, 0),
-			ZIndex = 2,
-			Parent = Topbar,
-		})
-		UI:BindTheme(topbarLine, "BackgroundColor3", "Divider")
-
 		-- "title  |  subtitle" sits flush left, tiny and dim.
 		local TitleArea = Create("Frame", {
 			Name = "TitleArea",
@@ -214,17 +203,6 @@ return function(UI)
 		})
 		UI:BindTheme(TabBar, "BackgroundColor3", "TabBar")
 
-		local tabBarLine = Create("Frame", {
-			Name = "Divider",
-			BackgroundColor3 = Theme.Divider,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, 1),
-			Position = UDim2.new(0, 0, 1, 0),
-			ZIndex = 2,
-			Parent = TabBar,
-		})
-		UI:BindTheme(tabBarLine, "BackgroundColor3", "Divider")
-
 		local TabScroll = Create("ScrollingFrame", {
 			Name = "TabScroll",
 			BackgroundTransparency = 1,
@@ -264,33 +242,11 @@ return function(UI)
 			Parent = Root,
 		})
 
-		-- A faint glow fading up from the bottom edge of the window.
-		local Glow = Create("Frame", {
-			Name = "AccentGlow",
-			BackgroundColor3 = Theme.Accent,
-			BackgroundTransparency = 0.45,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, Theme.AccentGlowHeight),
-			Position = UDim2.new(0, 0, 1, -Theme.AccentGlowHeight),
-			ZIndex = 3,
-			Parent = Content,
-		})
-		Create.New("UIGradient", {
-			Rotation = 90,
-			Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 1),
-				NumberSequenceKeypoint.new(1, 0.55),
-			}),
-			Parent = Glow,
-		})
-		UI:BindTheme(Glow, "BackgroundColor3", "Accent")
-
 		self.Topbar = Topbar
 		self.TabBar = TabBar
 		self.TabScroll = TabScroll
 		self.Content = Content
 		self.TabLayout = tabLayout
-		self.AccentGlow = Glow
 
 		------------------------------------------------------------------
 		-- Behaviour

@@ -91,7 +91,6 @@ return function(UI)
 		------------------------------------------------------------------
 		Stroke = Color3.fromRGB(62, 60, 86), -- window / section / box outlines
 		StrokeSoft = Color3.fromRGB(45, 44, 63), -- inputs, chips, checkboxes
-		Divider = Color3.fromRGB(38, 37, 55),
 
 		------------------------------------------------------------------
 		-- Text
@@ -171,7 +170,6 @@ return function(UI)
 		NotificationWidth = 260,
 		NotificationPadding = 10,
 
-		AccentGlowHeight = 8, -- faint glow that fades up from the bottom edge
 	}
 
 	UI.Theme = Theme
