@@ -115,6 +115,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		UI:BindTheme(Box, "BackgroundColor3", "Input")
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Box)
+		end
 		local boxStroke = Create.Stroke(Theme.StrokeSoft, 1, Box)
 		UI:BindTheme(boxStroke, "Color", "StrokeSoft")
 

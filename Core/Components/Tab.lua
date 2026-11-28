@@ -68,6 +68,9 @@ return function(UI)
 
 		-- The active tab earns its outline; nobody else draws one.
 		local Outline = Create.Stroke(Theme.StrokeSoft, 1, Button, 1)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Button)
+		end
 
 		------------------------------------------------------------------
 		-- Page (lives in the window content area)

@@ -118,6 +118,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		local checkboxStroke = Create.Stroke(Theme.StrokeSoft, 1, Checkbox)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Checkbox)
+		end
 
 		------------------------------------------------------------------
 		-- Label
@@ -176,6 +179,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		Create.Padding(Theme.ChipPaddingX, Theme.ChipPaddingX, 0, 0, Chip)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Chip)
+		end
 		local chipStroke = Create.Stroke(Theme.StrokeSoft, 1, Chip)
 		self.Chip = Chip
 		self.ChipStroke = chipStroke

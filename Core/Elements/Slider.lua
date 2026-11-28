@@ -121,6 +121,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		UI:BindTheme(Track, "BackgroundColor3", "SliderTrack")
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Track)
+		end
 		local trackStroke = Create.Stroke(Theme.StrokeSoft, 1, Track)
 		UI:BindTheme(trackStroke, "Color", "StrokeSoft")
 		self.TrackStroke = trackStroke
@@ -134,6 +137,9 @@ return function(UI)
 			Parent = Track,
 		})
 		UI:BindTheme(Fill, "BackgroundColor3", "Accent")
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, Fill)
+		end
 
 		-- The reading, centred on the bar, with a soft stroke so it
 		-- stays readable over both the dark track and the accent fill.

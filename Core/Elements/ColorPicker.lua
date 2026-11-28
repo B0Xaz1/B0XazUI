@@ -180,6 +180,9 @@ return function(UI)
 			Parent = Frame,
 		})
 		Create.Stroke(Theme.StrokeSoft, 1, self.SwatchButton)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, self.SwatchButton)
+		end
 
 		self.Frame = Frame
 		self.TextLabel = TextLabel
@@ -211,6 +214,9 @@ return function(UI)
 			Parent = container,
 		})
 		Create.Stroke(Theme.StrokeSoft, 1, self.SwatchButton)
+		if Theme.ElementCornerRadius > 0 then
+			Create.Corner(Theme.ElementCornerRadius, self.SwatchButton)
+		end
 
 		self.Frame = self.SwatchButton -- Destroy() target
 		initialise(self, config.Default, config.Callback)
