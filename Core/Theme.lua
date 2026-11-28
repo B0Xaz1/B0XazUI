@@ -171,8 +171,7 @@ return function(UI)
 		NotificationWidth = 260,
 		NotificationPadding = 10,
 
-		AccentStripHeight = 2, -- the blurple line along the window's bottom edge
-		AccentGlowHeight = 8, -- faint glow that fades up from the strip
+		AccentGlowHeight = 8, -- faint glow that fades up from the bottom edge
 	}
 
 	UI.Theme = Theme

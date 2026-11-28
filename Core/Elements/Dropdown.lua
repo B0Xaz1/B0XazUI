@@ -172,6 +172,10 @@ return function(UI)
 		UI:BindTheme(List, "BackgroundColor3", "Input")
 		local listStroke = Create.Stroke(Theme.StrokeSoft, 1, List)
 		UI:BindTheme(listStroke, "Color", "StrokeSoft")
+		self.ListStroke = listStroke
+		-- A 0-height list still draws its outline as a stray line, so the
+		-- outline only exists while the list is open.
+		listStroke.Enabled = false
 		Create.Padding(2, 2, 2, 2, List)
 
 		local listLayout = Create.List(0, List, Enum.HorizontalAlignment.Left)
@@ -232,10 +236,12 @@ return function(UI)
 			self.List.CanvasSize = UDim2.new(0, 0, 0, content)
 
 			if not self.Open then
+				self.ListStroke.Enabled = false
 				self.List.Size = UDim2.new(1, 0, 0, 0)
 				return
 			end
 
+			self.ListStroke.Enabled = true
 			if animate then
 				Tween.Play(self.List, Theme.TweenSpeed, { Size = UDim2.new(1, 0, 0, height) })
 			else

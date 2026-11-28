@@ -264,16 +264,14 @@ return function(UI)
 			Parent = Root,
 		})
 
-		-- The blurple strip along the bottom edge of the window, with a
-		-- faint glow fading up from it. A quiet but defining detail of
-		-- the original design.
+		-- A faint glow fading up from the bottom edge of the window.
 		local Glow = Create("Frame", {
 			Name = "AccentGlow",
 			BackgroundColor3 = Theme.Accent,
 			BackgroundTransparency = 0.45,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 0, Theme.AccentGlowHeight),
-			Position = UDim2.new(0, 0, 1, -(Theme.AccentGlowHeight + Theme.AccentStripHeight)),
+			Position = UDim2.new(0, 0, 1, -Theme.AccentGlowHeight),
 			ZIndex = 3,
 			Parent = Content,
 		})
@@ -287,24 +285,11 @@ return function(UI)
 		})
 		UI:BindTheme(Glow, "BackgroundColor3", "Accent")
 
-		local Strip = Create("Frame", {
-			Name = "AccentStrip",
-			BackgroundColor3 = Theme.Accent,
-			BackgroundTransparency = 0.25,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, Theme.AccentStripHeight),
-			Position = UDim2.new(0, 0, 1, -Theme.AccentStripHeight),
-			ZIndex = 3,
-			Parent = Content,
-		})
-		UI:BindTheme(Strip, "BackgroundColor3", "Accent")
-
 		self.Topbar = Topbar
 		self.TabBar = TabBar
 		self.TabScroll = TabScroll
 		self.Content = Content
 		self.TabLayout = tabLayout
-		self.AccentStrip = Strip
 		self.AccentGlow = Glow
 
 		------------------------------------------------------------------
