@@ -82,7 +82,7 @@ B0XazUI/
 │   ├── Components/
 │   │   ├── Window.lua           title strip + tab bar + content shell + accent strip
 │   │   ├── Tab.lua              boxed tab button + scrolling page with N columns
-│   │   ├── Section.lua          fieldset box whose title sits on its top border
+│   │   ├── Section.lua          fieldset box whose title sits in a small outlined box on its top border
 │   │   └── Notification.lua     stacked toasts
 │   │
 │   └── Elements/

@@ -67,7 +67,7 @@ return function(UI)
 		Create.List(0, Frame)
 
 		------------------------------------------------------------------
-		-- Strut + title patch (the legend on the border)
+		-- Strut + title box (a small outlined box sitting on the border)
 		------------------------------------------------------------------
 		local Strut = Create("Frame", {
 			Name = "Strut",
@@ -95,7 +95,9 @@ return function(UI)
 			ZIndex = 6,
 			Parent = Strut,
 		})
-		Create.Padding(Theme.SectionPatchPad, Theme.SectionPatchPad, 0, 0, Header)
+		-- Same box as the tab buttons: padded text inside a 1px soft outline.
+		Create.Padding(Theme.TabPadding, Theme.TabPadding, 0, 0, Header)
+		Create.Stroke(Theme.StrokeSoft, 1, Header)
 		UI:BindTheme(Header, "BackgroundColor3", "Background")
 		UI:BindTheme(Header, "TextColor3", "TextDim")
 
