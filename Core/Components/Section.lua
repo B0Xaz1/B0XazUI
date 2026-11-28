@@ -84,6 +84,7 @@ return function(UI)
 		local Header = Create.Button({
 			Name = "Header",
 			BackgroundColor3 = Theme.Background,
+			BackgroundTransparency = 0, -- Create.Button defaults to 1; the box needs its fill
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.X,
 			Size = UDim2.new(0, 0, 0, Theme.SectionTitleHeight),
