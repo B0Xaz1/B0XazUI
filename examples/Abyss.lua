@@ -31,7 +31,7 @@ local UI = B0XazUI:Load()
 local Window = UI:CreateWindow({
 	Title = "abyss dev access",
 	SubTitle = "da hood",
-	Size = Vector2.new(560, 520),
+	Size = Vector2.new(560, 540),
 	ToggleKey = Enum.KeyCode.RightShift,
 })
 
@@ -100,7 +100,44 @@ redirect:AddDropdown({
 	Default = "Head",
 })
 
-local trigger = Main:AddSection("trigger bot", { Column = 1 })
+-- Right column -----------------------------------------------------------
+
+local fov = Main:AddSection("drawing field of view", { Column = 2 })
+
+fov:AddToggle({
+	Name = "aimbot fov",
+	Default = true,
+	Swatch = { Default = Color3.fromRGB(150, 155, 235) },
+})
+fov:AddSlider({
+	Name = "aimbot fov size",
+	Min = 0,
+	Max = 250,
+	Default = 100,
+})
+fov:AddToggle({
+	Name = "silent aim fov",
+	Default = true,
+	Swatch = { Default = Color3.fromRGB(224, 84, 128) },
+})
+fov:AddSlider({
+	Name = "silent aim fov size",
+	Min = 0,
+	Max = 250,
+	Default = 100,
+})
+fov:AddDropdown({
+	Name = "style",
+	Options = { "Outline", "Filled", "Dotted" },
+	Default = "Outline",
+})
+fov:AddDropdown({
+	Name = "position",
+	Options = { "Mouse", "Head", "Torso" },
+	Default = "Mouse",
+})
+
+local trigger = Main:AddSection("trigger bot", { Column = 2 })
 
 trigger:AddToggle({
 	Name = "enabled",
@@ -115,43 +152,6 @@ trigger:AddSlider({
 	Max = 5,
 	Default = 0,
 	Suffix = "m",
-})
-
--- Right column -----------------------------------------------------------
-
-local fov = Main:AddSection("drawing field of view", { Column = 2 })
-
-fov:AddToggle({
-	Name = "aimbot fov",
-	Default = true,
-	Swatch = { Default = Color3.fromRGB(150, 155, 235) },
-})
-fov:AddSlider({
-	Name = "size",
-	Min = 0,
-	Max = 250,
-	Default = 100,
-})
-fov:AddToggle({
-	Name = "silent aim fov",
-	Default = true,
-	Swatch = { Default = Color3.fromRGB(224, 84, 128) },
-})
-fov:AddSlider({
-	Name = "size",
-	Min = 0,
-	Max = 250,
-	Default = 100,
-})
-fov:AddDropdown({
-	Name = "style",
-	Options = { "Outline", "Filled", "Dotted" },
-	Default = "Outline",
-})
-fov:AddDropdown({
-	Name = "position",
-	Options = { "Mouse", "Head", "Torso" },
-	Default = "Mouse",
 })
 
 ----------------------------------------------------------------------

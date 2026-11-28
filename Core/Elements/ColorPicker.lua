@@ -170,6 +170,7 @@ return function(UI)
 		self.SwatchButton = Create.Button({
 			Name = "Swatch",
 			BackgroundColor3 = Theme.Accent,
+			BackgroundTransparency = 0, -- Create.Button defaults to 1 (invisible fill)
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, Theme.SwatchWidth, 0, Theme.SwatchHeight),
 			AnchorPoint = Vector2.new(1, 0.5),
@@ -200,6 +201,7 @@ return function(UI)
 		self.SwatchButton = Create.Button({
 			Name = "Swatch",
 			BackgroundColor3 = Theme.Accent,
+			BackgroundTransparency = 0, -- Create.Button defaults to 1 (invisible fill)
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, Theme.SwatchWidth, 0, Theme.SwatchHeight),
 			AnchorPoint = Vector2.new(1, 0.5),
