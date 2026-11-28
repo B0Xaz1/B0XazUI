@@ -67,7 +67,11 @@ return function(UI)
 		end
 
 		if callback then
-			tween.Completed:Connect(function()
+			local conn
+			conn = tween.Completed:Connect(function()
+				if conn then
+					conn:Disconnect()
+				end
 				callback()
 			end)
 		end
