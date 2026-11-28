@@ -13,7 +13,7 @@
 	Executor usage:
 
 		loadstring(game:HttpGet(
-			"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/main/examples/Abyss.lua"
+			"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/arena/dce244d1-b0xazui/examples/Abyss.lua"
 		))()
 	====================================================================
 ]]
@@ -21,8 +21,11 @@
 local B0XazUI = _G.B0XazUI
 
 if not B0XazUI then
+	-- Load every module from this branch, not main.
+	getgenv().B0XAZUI_BRANCH = "arena/dce244d1-b0xazui"
+
 	B0XazUI = loadstring(game:HttpGet(
-		"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/main/init.lua"
+		"https://raw.githubusercontent.com/B0Xaz1/B0XazUI/arena/dce244d1-b0xazui/init.lua"
 	))()
 end
 
